@@ -130,7 +130,6 @@ export default function VisitorsTable({
   format = "integer",
   aggregation = "sum",
   maxHeight,
-  stickyFooter = false,
   showTotal = true,
   conditionalTotal = false,
   dateFormat = "day",
@@ -198,7 +197,7 @@ export default function VisitorsTable({
   const maxTotal = Math.max(...rowTotals);
 
   function totalCellBg(value: number): React.CSSProperties {
-    if (!conditionalTotal || maxTotal === minTotal) return {};
+    if (!conditionalTotal || maxTotal === minTotal) return { backgroundColor: "#f4f7fb" };
     const ratio = (value - minTotal) / (maxTotal - minTotal);
     const r = Math.round(255 - ratio * (255 - 22));
     const g = Math.round(255 - ratio * (255 - 163));
@@ -221,7 +220,13 @@ export default function VisitorsTable({
       : { ...base, color: "var(--muted)" };
   }
 
-  const totColBase: React.CSSProperties = { borderLeft: "2px solid var(--border)" };
+  // De totaalkolom blijft rechts staan als de tabel breder is dan het vak. De rand is een
+  // schaduw: een gewone celrand schuift bij een vastgezette cel niet mee.
+  const totColBase: React.CSSProperties = {
+    position: "sticky",
+    right: 0,
+    boxShadow: "inset 2px 0 0 var(--border)",
+  };
   const colBase: React.CSSProperties = { borderLeft: "1px solid var(--border)" };
 
   return (
@@ -238,7 +243,7 @@ export default function VisitorsTable({
         style={{ background: "var(--card)", border: "1px solid var(--border)", boxShadow: "0 1px 4px rgba(26,39,68,0.06)" }}
         onMouseLeave={() => { setHovRow(null); setHovCol(null); }}
       >
-        <div style={maxHeight ? { maxHeight, overflowY: "auto" } : undefined}>
+        <div style={maxHeight ? { maxHeight, overflowY: "auto", overflowX: "auto" } : { overflowX: "auto" }}>
           <table className="w-full text-xs text-left">
             <thead className="sticky top-0 z-10" style={{ background: "#f0f4fa", borderBottom: "1px solid var(--border)" }}>
               <tr>
@@ -333,7 +338,7 @@ export default function VisitorsTable({
                 );
               })}
             </tbody>
-            <tfoot className={stickyFooter ? "sticky bottom-0 z-10" : undefined}>
+            <tfoot className="sticky bottom-0 z-10">
               <tr
                 style={{ borderTop: "2px solid var(--border)", background: "#eef2f9" }}
                 onMouseEnter={() => setHovRow("__tot__")}
@@ -392,7 +397,7 @@ export default function VisitorsTable({
                     {showTotal && (
                       <td
                         className={`${padBody} text-right tabular-nums whitespace-nowrap`}
-                        style={{ ...totColBase, color: "var(--muted)" }}
+                        style={{ ...totColBase, backgroundColor: "#eef2f9", color: "var(--muted)" }}
                       >
                         {fullPct}
                       </td>

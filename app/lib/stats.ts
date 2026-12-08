@@ -23,6 +23,7 @@ export const STATS_SITES: StatsSite[] = [
   { short: "MWP", name: "MathWordProblems", baseUrl: "https://mathwordproblems.com" },
   { short: "RD", name: "Rekendiploma", baseUrl: "https://rekendiploma.nl", statsPath: "/api/stats.php" },
   { short: "TTT", name: "TimesTablesTrainer", baseUrl: "https://timestablestrainer.com" },
+  { short: "DC", name: "Diploma de Cálculo", baseUrl: "https://diplomadecalculo.es", statsPath: "/api/stats.php" },
 ];
 
 export async function getTeacherStats(

@@ -36,6 +36,7 @@ export default async function Page() {
     ...ADSENSE_SITES,
     { short: "TTT", name: "TimesTablesTrainer", color: "#16a34a" },
     { short: "TTT (US)", name: "TimesTablesTrainer (US)", color: "#dc2626", excludeFromTotal: true },
+    { short: "DC", name: "Diploma de Cálculo", color: "#0d9488" },
   ];
 
   const siteNames = PROPERTIES.map((p) => p.name);

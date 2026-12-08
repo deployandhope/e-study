@@ -26,6 +26,7 @@ export const PROPERTIES: Property[] = [
   { id: "556034694", name: "Rekendiploma", short: "RD" },
   { id: "538361242", name: "TimesTablesTrainer", short: "TTT" },
   { id: "538361242", name: "TimesTablesTrainer (US)", short: "TTT (US)", country: "United States" },
+  { id: "561012516", name: "Diploma de Cálculo", short: "DC" },
 ];
 
 /** Sites die een deel van een andere site zijn: buiten de totalen, anders telt hun verkeer dubbel. */
